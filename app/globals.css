@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: "SF Pro Display", "Avenir Next", "Segoe UI", sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-background-elevated: hsl(var(--background-elevated));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-destructive: hsl(var(--destructive));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --radius-xs: calc(var(--radius) - 8px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+:root {
+  --background: 220 30% 98%;
+  --background-elevated: 214 36% 96%;
+  --foreground: 228 34% 12%;
+  --muted: 218 30% 93%;
+  --muted-foreground: 220 16% 42%;
+  --card: 0 0% 100%;
+  --card-foreground: 228 34% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 228 34% 12%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 92%;
+  --secondary-foreground: 226 36% 18%;
+  --accent: 263 83% 58%;
+  --accent-foreground: 210 40% 98%;
+  --border: 218 28% 88%;
+  --input: 218 28% 88%;
+  --ring: 199 89% 48%;
+  --success: 158 64% 40%;
+  --warning: 39 92% 53%;
+  --destructive: 0 84% 60%;
+  --chart-1: 195 86% 56%;
+  --chart-2: 246 73% 64%;
+  --chart-3: 168 72% 44%;
+  --chart-4: 31 95% 58%;
+  --chart-5: 343 82% 60%;
+  --radius: 1.35rem;
+}
+
+.dark {
+  --background: 226 39% 7%;
+  --background-elevated: 228 32% 10%;
+  --foreground: 210 40% 98%;
+  --muted: 227 26% 16%;
+  --muted-foreground: 220 17% 70%;
+  --card: 228 30% 11%;
+  --card-foreground: 210 40% 98%;
+  --popover: 228 30% 10%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 193 95% 58%;
+  --primary-foreground: 228 39% 7%;
+  --secondary: 226 22% 18%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 265 82% 66%;
+  --accent-foreground: 210 40% 98%;
+  --border: 228 19% 22%;
+  --input: 228 19% 22%;
+  --ring: 193 95% 58%;
+  --success: 158 64% 49%;
+  --warning: 43 96% 56%;
+  --destructive: 0 89% 68%;
+  --chart-1: 191 96% 60%;
+  --chart-2: 258 90% 72%;
+  --chart-3: 160 84% 46%;
+  --chart-4: 36 100% 61%;
+  --chart-5: 334 86% 66%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(circle at top left, hsl(var(--primary) / 0.2), transparent 24%),
+      radial-gradient(circle at top right, hsl(var(--accent) / 0.14), transparent 28%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background-elevated)) 100%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .surface-card {
+    @apply bg-card/80 border-border/70 rounded-[calc(var(--radius)+0.25rem)] border shadow-[0_18px_45px_-26px_rgba(15,23,42,0.45)] backdrop-blur-xl;
+  }
+
+  .surface-muted {
+    @apply bg-card/55 border-border/60 rounded-[calc(var(--radius)+0.1rem)] border backdrop-blur-xl;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .dashboard-grid {
+    @apply grid gap-4 sm:gap-5 lg:gap-6;
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
